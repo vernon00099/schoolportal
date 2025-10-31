@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICCT Student Portal</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;}
+        body {
+            font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;
+            background:linear-gradient(145deg,rgba(30,58,138,0.9),rgba(133,77,14,0.9)),
+                       linear-gradient(180deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);
+            min-height:100vh;padding:20px;overflow-x:hidden;position:relative;
+        }
+        
+        /* Enhanced animated background */
+        .bg-bubbles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;}
+        .bubble{position:absolute;background:rgba(255,255,255,0.1);border-radius:50%;animation:float 15s infinite;
+            backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,0.2);}
+        .bubble:nth-child(1){width:80px;height:80px;left:10%;animation-delay:0s;}
+        .bubble:nth-child(2){width:120px;height:120px;left:70%;animation-delay:2s;}
+        .bubble:nth-child(3){width:60px;height:60px;left:40%;animation-delay:4s;}
+        .bubble:nth-child(4){width:100px;height:100px;left:80%;animation-delay:1s;}
+        .bubble:nth-child(5){width:90px;height:90px;left:25%;animation-delay:3s;}
+        .bubble:nth-child(6){width:70px;height:70px;left:60%;animation-delay:5s;}
+        
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,255,255,0.8), transparent);
+            border-radius: 50%;
+            animation: particleFloat 20s infinite;
+            pointer-events: none;
+        }
+        .particle:nth-child(7){width:4px;height:4px;left:15%;animation-delay:0s;top:20%;}
+        .particle:nth-child(8){width:3px;height:3px;left:85%;animation-delay:2s;top:60%;}
+        .particle:nth-child(9){width:5px;height:5px;left:50%;animation-delay:4s;top:40%;}
+        .particle:nth-child(10){width:4px;height:4px;left:30%;animation-delay:6s;top:80%;}
+        .particle:nth-child(11){width:3px;height:3px;left:75%;animation-delay:3s;top:30%;}
+        .particle:nth-child(12){width:4px;height:4px;left:45%;animation-delay:5s;top:70%;}
+        
+        @keyframes float{0%,100%{transform:translateY(0) rotate(0deg);opacity:.6;}50%{transform:translateY(-100px) rotate(180deg);opacity:.3;}}
+        @keyframes particleFloat{0%,100%{transform:translateY(0) translateX(0);opacity:.8;}50%{transform:translateY(-200px) translateX(30px);opacity:.3;}}
+        
+        .container{max-width:1400px;margin:0 auto;position:relative;z-index:1;}
+        .main-layout{display:flex;gap:20px;min-height:90vh;}
+        
+        /* Enhanced sidebar with glassmorphism */
+        .sidebar{width:280px;background:rgba(255,255,255,0.15);backdrop-filter:blur(20px);
+            border-radius:30px;padding:30px 20px;box-shadow:0 8px 32px rgba(0,0,0,0.1);
+            border:1px solid rgba(255,255,255,0.2);display:flex;flex-direction:column;
+            animation:slideInLeft 0.6s ease-out;position:relative;overflow:hidden;}
+        
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+            animation: sidebarShine 4s ease-in-out infinite;
+        }
+        
+        @keyframes sidebarShine {
+            0% {left: -100%;}
+            50% {left: 100%;}
+            100% {left: 100%;}
+        }
+        
+        @keyframes slideInLeft {
+            from {transform:translateX(-100px);opacity:0;}
+            to {transform:translateX(0);opacity:1;}
+        }
+        
+        .logo{text-align:center;margin-bottom:40px;position:relative;z-index:1;}
+        .logo-icon{width:140px;height:140px;background:rgba(255,255,255,0.95);
+            border-radius:50%;display:flex;align-items:center;justify-content:center;
+            margin:0 auto 15px;box-shadow:0 10px 30px rgba(0,0,0,0.3);
+            position:relative;overflow:hidden;animation:pulse 2s infinite;
+            padding:10px;}
+        
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(59,130,246,0.6), transparent);
+            animation: logoShine 3s ease-in-out infinite;
+        }
+        
+        @keyframes logoShine {
+            0% {transform: translateX(-100%);}
+            50% {transform: translateX(100%);}
+            100% {transform: translateX(100%);}
+        }
+        
+        @keyframes pulse {
+            0%, 100% {transform:scale(1);box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+            50% {transform:scale(1.05);box-shadow:0 15px 40px rgba(0,0,0,0.4);}
+        }
+        
+        .logo-icon img{width:100%;height:100%;object-fit:contain;position:relative;z-index:1;}
+        
+        .nav-menu{flex:1;position:relative;z-index:1;}
+        .nav-item{display:flex;align-items:center;padding:15px 20px;margin-bottom:8px;color:white;text-decoration:none;
+            border-radius:15px;transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);font-size:15px;cursor:pointer;
+            position:relative;overflow:hidden;}
+        
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-item:hover::before {
+            width: 100%;
+        }
+        
+        .nav-item:hover,.nav-item.active{background:rgba(255,255,255,0.2);transform:translateX(10px) scale(1.02);
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+        .nav-item svg{width:20px;height:20px;margin-right:15px;}
+        
+        .logout-btn{margin-top:auto;padding:15px;background:rgba(239,68,68,0.3);color:white;border:none;border-radius:15px;
+            cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;
+            transition:all 0.3s ease;position:relative;overflow:hidden;z-index:1;}
+        
+        .logout-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transition: width 0.6s, height 0.6s, top 0.6s, left 0.6s;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+        
+        .logout-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .logout-btn:hover{background:rgba(239,68,68,0.5);transform:translateY(-2px);box-shadow:0 5px 20px rgba(239,68,68,0.4);}
+        
+        .main-content{flex:1;display:flex;flex-direction:column;gap:20px;animation:fadeIn 0.8s ease-out;}
+        
+        @keyframes fadeIn {
+            from {opacity:0;transform:translateY(20px);}
+            to {opacity:1;transform:translateY(0);}
+        }
+        
+        /* Enhanced header */
+        .header{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.15);
+            backdrop-filter:blur(20px);padding:15px 30px;border-radius:20px;border:1px solid rgba(255,255,255,0.2);
+            animation:slideDown 0.5s ease-out;position:relative;overflow:hidden;}
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            animation: headerSlide 4s ease-in-out infinite;
+        }
+        
+        @keyframes headerSlide {
+            0% {left: -50%;}
+            50% {left: 100%;}
+            100% {left: 100%;}
+        }
+        
+        @keyframes slideDown {
+            from {transform:translateY(-50px);opacity:0;}
+            to {transform:translateY(0);opacity:1;}
+        }
+        
+        .search-bar{flex:1;max-width:500px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);
+            border-radius:15px;padding:12px 20px;color:white;outline:none;transition:all 0.3s ease;position:relative;z-index:1;}
+        .search-bar::placeholder{color:rgba(255,255,255,0.7);}
+        .search-bar:focus{background:rgba(255,255,255,0.25);border-color:rgba(255,255,255,0.5);
+            box-shadow:0 0 20px rgba(255,255,255,0.2);transform:scale(1.02);}
+        
+        .user-profile{display:flex;align-items:center;gap:15px;position:relative;z-index:1;}
+        .user-avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#b8860b,#9a7b0a);
+            display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;
+            border:2px solid rgba(255,255,255,0.3);transition:all 0.3s ease;cursor:pointer;
+            animation:avatarFloat 3s ease-in-out infinite;}
+        
+        @keyframes avatarFloat {
+            0%, 100% {transform:translateY(0);}
+            50% {transform:translateY(-5px);}
+        }
+        
+        .user-avatar:hover{transform:scale(1.1) rotate(5deg);box-shadow:0 5px 20px rgba(184,134,11,0.5);}
+        .user-info h3{color:white;font-size:16px;margin-bottom:2px;}
+        .user-info p{color:rgba(255,255,255,0.8);font-size:13px;}
+        
+        .content-section{display:none;}
+        .content-section.active{display:block;animation:contentFadeIn 0.5s ease-out;}
+        
+        @keyframes contentFadeIn {
+            from {opacity:0;transform:translateY(20px);}
+            to {opacity:1;transform:translateY(0);}
+        }
+        
+        /* Enhanced section box with glassmorphism */
+        .section-box{background:rgba(255,255,255,0.15);backdrop-filter:blur(20px);border-radius:25px;
+            padding:30px;margin-top:20px;border:1px solid rgba(255,255,255,0.2);
+            position:relative;overflow:hidden;transition:all 0.3s ease;}
+        
+        .section-box::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            transition: width 0.6s ease;
+        }
+        
+        .section-box:hover::before {
+            width: 100%;
+        }
+        
+        .section-box:hover {
+            transform:translateY(-5px);
+            box-shadow:0 15px 40px rgba(0,0,0,0.2);
+            border-color:rgba(255,255,255,0.3);
+        }
+        
+        /* Enhanced table */
+        table{width:100%;border-collapse:collapse;margin-top:10px;position:relative;z-index:1;}
+        th,td{border-bottom:1px solid rgba(255,255,255,0.1);padding:10px;text-align:left;color:white;
+            transition:all 0.3s ease;}
+        th{background:rgba(255,255,255,0.1);font-weight:600;}
+        
+        tr {transition:all 0.3s ease;}
+        tr:hover {background:rgba(255,255,255,0.1);transform:scale(1.01);}
+        
+        h2{color:white;position:relative;padding-left:15px;animation:titleSlide 0.6s ease-out;}
+        
+        h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 70%;
+            background: linear-gradient(180deg, #3b82f6, #1e40af);
+            border-radius: 2px;
+            animation: heightGrow 0.6s ease-out;
+        }
+        
+        @keyframes titleSlide {
+            from {opacity:0;transform:translateX(-20px);}
+            to {opacity:1;transform:translateX(0);}
+        }
+        
+        @keyframes heightGrow {
+            from {height:0;}
+            to {height:70%;}
+        }
+        
+        /* Card animations for lists */
+        .section-box ul li {
+            padding:12px 15px;
+            margin-bottom:10px;
+            background:rgba(255,255,255,0.05);
+            border-radius:10px;
+            transition:all 0.3s ease;
+            border-left:3px solid transparent;
+        }
+        
+        .section-box ul li:hover {
+            background:rgba(255,255,255,0.1);
+            transform:translateX(10px);
+            border-left-color:#3b82f6;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Announcement cards */
+        .section-box div p {
+            padding:15px;
+            margin-bottom:12px;
+            background:rgba(255,255,255,0.05);
+            border-radius:12px;
+            transition:all 0.3s ease;
+            border-left:4px solid rgba(59,130,246,0.5);
+        }
+        
+        .section-box div p:hover {
+            background:rgba(255,255,255,0.1);
+            transform:translateX(5px);
+            border-left-color:#3b82f6;
+            box-shadow:0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Responsive shimmer effect on page load */
+        @keyframes pageShimmer {
+            0% {opacity:0;}
+            50% {opacity:1;}
+            100% {opacity:0;}
+        }
+    </style>
+</head>
+<body>
+<div class="bg-bubbles">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+</div>
+<div class="container">
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="image/icct.png" alt="ICCT Logo">
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a class="nav-item active" data-section="dashboard">📊 Dashboard</a>
+                <a class="nav-item" data-section="payment">📋 Payment Info</a>
+                <a class="nav-item" data-section="enrollment">📝 Enrollment</a>
+                <a class="nav-item" data-section="courses">👤 My Courses</a>
+                <a class="nav-item" data-section="grades">🎓 Grades</a>
+                <a class="nav-item" data-section="announcements">⚙️ Announcements</a>
+                <a class="nav-item" data-section="schedule">📅 Class Schedule</a>
+            </nav>
+            <button class="logout-btn">Logout</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <input type="text" class="search-bar" placeholder="Search courses, schedules, grades...">
+                <div class="user-profile">
+                    <div class="user-info"><h3>Juan Dela Cruz</h3><p>BSIT 3rd Year</p></div>
+                    <div class="user-avatar">JD</div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="section-box">
+                    <h2>Dashboard</h2>
+                    <div style="margin-top:25px;">
+                        <p style="color:white;text-align:center;font-size:18px;font-weight:600;margin-bottom:15px;">Welcome to the ICCT Colleges Antipolo Campus Online Student Portal.</p>
+                        <p style="color:white;margin-bottom:15px;">This is your online gateway where you can access the registration/application system, view your grades, and update your contact information.</p>
+                        <p style="color:white;margin-bottom:15px;">This student portal also includes enrollment management system, automatic updating and downloading of prospectus and eventually, other online services exclusive for ICCT Colleges students such as course shifting, dropping and changing of subjects & schedule, scholarship and graduation application, request for school credentials/documents to name a few.</p>
+                        <p style="color:white;margin-bottom:15px;">You will also receive school important advisories and pertinent information regarding your status as a student of ICCT Colleges Antipolo Campus from this Online Student Portal.</p>
+                        <div style="text-align:center;margin:30px 0 20px;color:rgba(255,255,255,0.5);font-size:24px;letter-spacing:5px;">- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -</div>
+                        <h3 style="color:#60a5fa;text-align:center;font-size:32px;font-weight:bold;margin-top:20px;text-decoration:underline;letter-spacing:2px;">ANNOUNCEMENTS</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Info -->
+            <section id="payment" class="content-section">
+                <div class="section-box">
+                    <h2>Payment Information</h2>
+                    <table>
+                        <tr><th>Term</th><th>Amount Due</th><th>Paid</th><th>Status</th></tr>
+                        <tr><td>Prelim</td><td>₱4,300</td><td>₱3,000</td><td>Partial</td></tr>
+                        <tr><td>Midterm</td><td>₱4,300</td><td>₱0</td><td>Unpaid</td></tr>
+                        <tr><td>Finals</td><td>₱4,300</td><td>₱0</td><td>Unpaid</td></tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Enrollment -->
+            <section id="enrollment" class="content-section">
+                <div class="section-box">
+                    <h2>Enrollment Details</h2>
+                    <p style="color:white;">You are currently enrolled in BSIT - 3rd Year, 1st Semester.</p>
+                    <table>
+                        <tr><th>Subject Code</th><th>Subject Name</th><th>Units</th><th>Instructor</th></tr>
+                        <tr><td>IT301</td><td>Web Development</td><td>3</td><td>Mr. Santos</td></tr>
+                        <tr><td>IT302</td><td>Database Systems</td><td>3</td><td>Ms. Dela Cruz</td></tr>
+                        <tr><td>IT303</td><td>Networking</td><td>3</td><td>Mr. Garcia</td></tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- My Courses -->
+            <section id="courses" class="content-section">
+                <div class="section-box">
+                    <h2>My Courses</h2>
+                    <ul style="color:white;list-style:none;">
+                        <li>📘 Web Development with React</li>
+                        <li>💾 Database Management Systems</li>
+                        <li>🌐 Computer Networks</li>
+                        <li>🔐 Information Security</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Grades -->
+            <section id="grades" class="content-section">
+                <div class="section-box">
+                    <h2>Grades Overview</h2>
+                    <table>
+                        <tr><th>Subject</th><th>Prelim</th><th>Midterm</th><th>Final</th><th>Average</th></tr>
+                        <tr><td>Web Development</td><td>1.75</td><td>1.50</td><td>1.25</td><td>1.50</td></tr>
+                        <tr><td>Database Systems</td><td>1.50</td><td>1.25</td><td>1.25</td><td>1.33</td></tr>
+                        <tr><td>Networking</td><td>2.00</td><td>1.75</td><td>1.50</td><td>1.75</td></tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Announcements -->
+            <section id="announcements" class="content-section">
+                <div class="section-box">
+                    <h2>Campus Announcements</h2>
+                    <div style="color:white;">
+                        <p>📢 <b>ICCT Week</b> – Celebration starts Nov 10. Expect various student activities and seminars.</p>
+                        <p>📢 <b>Prelim Payment Reminder</b> – Please settle your fees by Oct 30 to avoid penalties.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Class Schedule -->
+            <section id="schedule" class="content-section">
+                <div class="section-box">
+                    <h2>Class Schedule</h2>
+                    <table>
+                        <tr><th>Day</th><th>Time</th><th>Subject</th><th>Room</th></tr>
+                        <tr><td>Monday</td><td>8:00 - 11:00 AM</td><td>Web Dev</td><td>RM 302</td></tr>
+                        <tr><td>Tuesday</td><td>1:00 - 4:00 PM</td><td>Database</td><td>RM 210</td></tr>
+                        <tr><td>Wednesday</td><td>10:00 - 1:00 PM</td><td>Networking</td><td>Lab 3</td></tr>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<script>
+const navItems = document.querySelectorAll('.nav-item');
+const sections = document.querySelectorAll('.content-section');
+
+navItems.forEach(item=>{
+  item.addEventListener('click',()=>{
+    const sectionId = item.getAttribute('data-section');
+    navItems.forEach(i=>i.classList.remove('active'));
+    item.classList.add('active');
+    sections.forEach(s=>s.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
